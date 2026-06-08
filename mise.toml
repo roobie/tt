@@ -45,9 +45,13 @@ description = "Run all tests"
 run = "cargo test"
 
 [tasks.install]
-description = "Install casq binary"
+description = "Install galdi binaries"
 depends = ["test"]
-run = "cargo install --path ./casq"
+run = [
+	"cargo install --path ./galdi",
+	"cargo install --path ./galdi_diff",
+	"cargo install --path ./galdi_snapshot",
+]
 
 [tasks.publish]
 description = "Publish to crates.io"
